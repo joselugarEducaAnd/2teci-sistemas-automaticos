@@ -60,7 +60,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-scat0823-i1c4t0log" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-scat0823-i1c4t0log&quot;}">
-<div class="bloque bloque-nota"><p class="bloque-titulo">Material de ampliación</p><p>Este catálogo explica <strong>cómo funciona</strong> cada sensor y para qué se usa. No hace falta memorizarlo: en un problema de control lo que se pide es identificar qué magnitud se está midiendo y qué elemento del lazo es el sensor. Úsalo cuando tengas que <strong>elegir</strong> un sensor para un montaje o cuando quieras entender por qué una medida se hace de una manera y no de otra.</p></div>
+<div class="bloque bloque-nota"><p class="bloque-titulo">Material de ampliación</p><p>Este catálogo amplía la tabla de sensores de <a href="../html/componentes-de-un-sistema-de-control.html">4. Componentes de un sistema de control</a>. Lo que tienes que saber de cada sensor es lo que dice esa tabla: <strong>qué magnitud mide y en qué se basa su funcionamiento</strong>, en una o dos líneas. Aquí tienes el detalle, con fotos, esquemas y aplicaciones, para entenderlo mejor o para <strong>elegir</strong> un sensor para un montaje. No hace falta estudiarlo de memoria.</p></div>
 <style>.exe-content{--chrome:#0e5a63;--chrome-osc:#084049;--chrome-tinte:#e6f1f2;--chrome-linea:#c3dde0;}</style>
 <div class="exe-fx exe-accordion">
 <h2>Posición y proximidad</h2>
@@ -111,7 +111,7 @@
 </ul>
 <p style="padding-left: 30px;"><img src="../content/resources/Difuso.jpg" alt="Detección difusa: la cabeza emite el haz y recoge la luz que rebota en el propio objeto, en este caso una caja de cartón." width="250" height="237" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h3>Sensor de ultrasonidos</h3>
-<p>Utiliza ondas acústicas de alta frecuencia (para que sean inaudibles por los humanos) y mide el tiempo que tarda la onda en regresar para calcular al distancia a un objeto. Consta de dos partes: un <strong>altavoz emisor</strong> (que emite la señal) y un <strong>micrófono receptor</strong> (que recibe al señal si ésta rebota sobre algún obstáculo cercano).</p>
+<p>Utiliza ondas acústicas de alta frecuencia (para que sean inaudibles por los humanos) y mide el tiempo que tarda la onda en regresar para calcular la distancia a un objeto. Consta de dos partes: un <strong>altavoz emisor</strong> (que emite la señal) y un <strong>micrófono receptor</strong> (que recibe la señal si ésta rebota sobre algún obstáculo cercano).</p>
 <p><img src="../content/resources/sensor-ultrasonidos-hc-sr04.jpg" alt="Módulo de ultrasonidos HC-SR04 visto por delante, con sus dos cápsulas, y por detrás, con el circuito impreso y los cuatro pines de conexión." width="300" height="300" style="display: block; margin-left: auto; margin-right: auto;">Sus principales ventajas frente a los sensores ópticos son:</p>
 <ul>
 <li><strong>Detección de objetos transparentes:</strong> dado que las ondas ultrasónicas pueden reflejarse en una superficie de vidrio o líquido, y retornar al cabezal, incluso los objetos transparentes pueden ser detectados.</li>
@@ -164,7 +164,7 @@
 <p>Normalmente los termopares industriales están compuestos por un tubo de&nbsp;acero inoxidable&nbsp;u otro material. En un extremo del tubo está la unión, y en el otro el terminal eléctrico de los cables, protegido dentro de una caja redonda de aluminio (cabezal).</p>
 <p><img src="../content/resources/Termopar_PROTHERM.jpg" alt="Termopar industrial con vaina metálica y el cable de conexión enrollado." width="401" height="224" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>En&nbsp;instrumentación industrial, los termopares son usados como&nbsp;sensores de temperatura. Son económicos, intercambiables, tienen conectores estándar y son capaces de medir un amplio rango de temperaturas. Su principal limitación está en la exactitud, pues es fácil obtener errores del sistema cuando se trabaja con precisiones inferiores a un&nbsp;grado Celsius.</p>
-<p>A veces se conecta un grupo de termopares en serie para sumar sus voltajes y obtener una mayor respuesta. Este motaje recibe el nombre de&nbsp;<strong>termopila</strong>.&nbsp;</p>
+<p>A veces se conecta un grupo de termopares en serie para sumar sus voltajes y obtener una mayor respuesta. Este montaje recibe el nombre de&nbsp;<strong>termopila</strong>.&nbsp;</p>
 <h3>Detector de temperatura resistivo (RTD)</h3>
 <p>Un <strong>RTD</strong>&nbsp;(del inglés:&nbsp;resistance temperature detector) es un&nbsp;<strong>detector de temperatura resistivo</strong>, es decir, un sensor de temperatura basado en la variación de la resistencia de un conductor con la temperatura.&nbsp; En ese sentido, sería como un termistor PTC (pues aumenta su resistencia con la temperatura), pero existen algunas diferencias importantes:</p>
 <ul>
@@ -235,7 +235,7 @@
 <li>Mediciones en ventiladores, bombas y compresores</li>
 </ul>
 <h3>Dinamo tacométrica</h3>
-<p>La&nbsp;dinamo tacométrica&nbsp;(también llamada tacodinamo) es un sensor eléctrico rotativo que funciona como un pequeño generador. Es un caso particular de tecómetro muy utilizado en control automático. Se acopla al eje de un motor o máquina rotativa para medir la velocidad angular (número de revoluciones por minuto, RPM) y convertirla en una señal eléctrica proporcional, normalmente una tensión continua.</p>
+<p>La&nbsp;dinamo tacométrica&nbsp;(también llamada tacodinamo) es un sensor eléctrico rotativo que funciona como un pequeño generador. Es un caso particular de tacómetro muy utilizado en control automático. Se acopla al eje de un motor o máquina rotativa para medir la velocidad angular (número de revoluciones por minuto, RPM) y convertirla en una señal eléctrica proporcional, normalmente una tensión continua.</p>
 <p>Su funcionamiento se basa en el principio de la&nbsp;inducción electromagnética: cuando una bobina gira dentro de un campo magnético (producido por imanes permanentes), se genera una tensión en los extremos de la bobina. Esta tensión es proporcional a la velocidad de giro del eje.</p>
 <p><strong>Características Principales</strong></p>
 <ul>
@@ -276,7 +276,7 @@
 </ul>
 <h2>Fuerza y presión</h2>
 <h3>Galgas extensiométricas</h3>
-<p>Las galgas extensiométricas se basan en la variación de la resistencia eléctrica sufrida por un con-<br>ductor al deformarse cuando se le aplica una fuerza. En su forma más común, la galga consiste en una lámina metálica muy fina dispuesta en forma de rejilla, fijada sobre una base flexible y aislante. Esta configuración permite maximizar la cantidad de material sensible a la tensión a lo largo del eje principal</p>
+<p>Las galgas extensiométricas se basan en la variación de la resistencia eléctrica sufrida por un conductor al deformarse cuando se le aplica una fuerza. En su forma más común, la galga consiste en una lámina metálica muy fina dispuesta en forma de rejilla, fijada sobre una base flexible y aislante. Esta configuración permite maximizar la cantidad de material sensible a la tensión a lo largo del eje principal</p>
 <p><img src="../content/resources/galga.jpg" alt="Galga extensiométrica: la rejilla de hilo conductor en zigzag sobre su soporte, con el eje principal marcado y los terminales para soldar." width="355" height="212" style="display: block; margin-left: auto; margin-right: auto;"><strong>Funcionamiento</strong></p>
 <ol>
 <li>La galga se adhiere firmemente al objeto cuya deformación se desea medir mediante un adhesivo especial</li>

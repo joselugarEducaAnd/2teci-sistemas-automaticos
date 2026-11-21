@@ -92,98 +92,124 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mrak340d-37lq4scmp" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-37lq4scmp&quot;}">
-<p>Hemos visto que dentro de un sistema de control encontramos siempre sensores y actuadores. En lo que a los sensores (transductores y captadores) se refiere, habrá tantos como variables a medir. <strong>Existe un sensor para cada tipo de magnitud que se tenga que medir</strong>. La siguiente tabla recoge algunos de los más utilizados:</p>
+<p>Hemos visto que dentro de un sistema de control encontramos siempre sensores y actuadores. En lo que a los sensores (transductores y captadores) se refiere, habrá tantos como variables a medir. <strong>Existe un sensor para cada tipo de magnitud que se tenga que medir</strong>. La siguiente tabla recoge los más utilizados y, de cada uno, <strong>en qué se basa su funcionamiento</strong>: qué le pasa al sensor cuando cambia la magnitud y qué señal eléctrica entrega.</p>
 <table class="tabla-datos">
 <thead>
 <tr>
 <th>Magnitud que se mide</th>
-<th>Sensores</th>
+<th>Sensor</th>
+<th>En qué se basa su funcionamiento</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Posición y proximidad</td>
-<td>
-<ul>
-<li>Final de carrera</li>
-<li>Sensor inductivo</li>
-<li>Sensor capacitivo</li>
-<li>Sensor fotoeléctrico (fotocélula)</li>
-<li>Sensor de ultrasonidos</li>
-</ul>
-</td>
+<td rowspan="5">Posición y proximidad</td>
+<td><strong>Final de carrera</strong></td>
+<td>Es un interruptor que acciona el propio objeto al llegar al final de su recorrido: abre o cierra sus contactos (NA o NC). Da una señal todo o nada.</td>
 </tr>
 <tr>
-<td>Luminosidad</td>
-<td>
-<ul>
-<li>Fotodiodo</li>
-<li>Fotorresistencia (LDR)</li>
-<li>Fototransistor</li>
-</ul>
-</td>
+<td><strong>Sensor inductivo</strong></td>
+<td>Una bobina crea un campo magnético. Cuando se acerca un metal, en él se inducen corrientes que alteran ese campo, y el sensor lo detecta. Solo detecta metales.</td>
 </tr>
 <tr>
-<td>Temperatura</td>
-<td>
-<ul>
-<li>Termistor (NTC, PTC)</li>
-<li>Termopar</li>
-<li>Detector de temperatura resistivo (RTD)</li>
-</ul>
-</td>
+<td><strong>Sensor capacitivo</strong></td>
+<td>El objeto que se acerca cambia la capacidad del condensador que forma el sensor. Detecta cualquier material y también el nivel de un líquido.</td>
 </tr>
 <tr>
-<td>Humedad</td>
-<td>
-<ul>
-<li>Detector de humedad del suelo</li>
-<li>Detector de temperatura ambiente y humedad relativa</li>
-</ul>
-</td>
+<td><strong>Sensor fotoeléctrico (fotocélula)</strong></td>
+<td>Un emisor de luz, normalmente infrarroja, y un receptor. El objeto se detecta porque corta el haz o porque lo refleja hacia el receptor.</td>
 </tr>
 <tr>
-<td>Posición lineal y angular</td>
-<td>
-<ul>
-<li>Potenciómetro</li>
-<li>Encoder o codificador rotatorio</li>
-<li>Sensor Hall</li>
-</ul>
-</td>
+<td><strong>Sensor de ultrasonidos</strong></td>
+<td>Emite un sonido de frecuencia muy alta, que no oímos, y mide el tiempo que tarda en volver el eco. De ese tiempo sale la distancia al objeto.</td>
 </tr>
 <tr>
-<td>Velocidad lineal y angular</td>
-<td>
-<ul>
-<li>Dinamo tacométrica</li>
-<li>Encoder</li>
-<li>Giróscopo</li>
-</ul>
-</td>
+<td rowspan="3">Luminosidad</td>
+<td><strong>Fotodiodo</strong></td>
+<td>Unión PN polarizada en inversa: solo deja pasar corriente cuando le llega luz, y más cuanta más luz recibe.</td>
 </tr>
 <tr>
-<td>Fuerza y presión</td>
-<td>
-<ul>
-<li>Galga extensiométrica</li>
-<li>Sensor piezoeléctrico</li>
-<li>Manómetro de tubo de Bourdon</li>
-</ul>
-</td>
+<td><strong>Fotorresistencia (LDR)</strong></td>
+<td>Resistencia cuyo valor disminuye cuando aumenta la luz que recibe.</td>
 </tr>
 <tr>
-<td>Movimiento</td>
-<td>
-<ul>
-<li>Radar</li>
-<li>Sensor de presencia por infrarrojos (PIR)</li>
-</ul>
-</td>
+<td><strong>Fototransistor</strong></td>
+<td>Transistor en el que la luz hace de corriente de base: conduce de colector a emisor cuando le llega luz.</td>
+</tr>
+<tr>
+<td rowspan="3">Temperatura</td>
+<td><strong>Termistor (NTC, PTC)</strong></td>
+<td>Semiconductor cuya resistencia cambia mucho con la temperatura: baja al calentarse en la NTC y sube en la PTC. No suele pasar de unos 130 °C.</td>
+</tr>
+<tr>
+<td><strong>Termopar</strong></td>
+<td>Unión de dos metales distintos que genera una tensión muy pequeña, de milivoltios, proporcional a la diferencia de temperatura entre sus extremos (efecto Seebeck). Mide un rango de temperaturas muy amplio.</td>
+</tr>
+<tr>
+<td><strong>Detector de temperatura resistivo (RTD)</strong></td>
+<td>Conductor metálico cuya resistencia aumenta con la temperatura de forma casi lineal. Llega a unos 600 °C.</td>
+</tr>
+<tr>
+<td rowspan="2">Humedad</td>
+<td><strong>Detector de humedad del suelo</strong></td>
+<td>Mide entre dos electrodos la resistencia (o la capacidad) del terreno: cuanta más agua tiene la tierra, mejor conduce.</td>
+</tr>
+<tr>
+<td><strong>Detector de temperatura ambiente y humedad relativa</strong></td>
+<td>La humedad del aire cambia la capacidad o la resistencia de un elemento sensible. Lleva además un sensor de temperatura.</td>
+</tr>
+<tr>
+<td rowspan="3">Posición lineal y angular</td>
+<td><strong>Potenciómetro</strong></td>
+<td>Resistencia con un cursor que se mueve con la pieza. Funciona como divisor de tensión: la tensión del cursor es proporcional a la posición.</td>
+</tr>
+<tr>
+<td><strong>Encoder o codificador rotatorio</strong></td>
+<td>Disco con zonas opacas y transparentes entre un emisor y un receptor de luz. Al girar da pulsos que se cuentan (relativo) o un código distinto en cada posición (absoluto).</td>
+</tr>
+<tr>
+<td><strong>Sensor Hall</strong></td>
+<td>Un campo magnético desvía las cargas que circulan por una lámina y aparece una pequeña tensión entre sus lados (efecto Hall). Detecta la cercanía de un imán.</td>
+</tr>
+<tr>
+<td rowspan="3">Velocidad lineal y angular</td>
+<td><strong>Dinamo tacométrica</strong></td>
+<td>Pequeño generador acoplado al eje: da una tensión proporcional a la velocidad de giro (inducción electromagnética), con un signo u otro según el sentido de giro.</td>
+</tr>
+<tr>
+<td><strong>Encoder</strong></td>
+<td>Los mismos pulsos de antes: cuantos más pulsos por segundo, más deprisa gira el eje.</td>
+</tr>
+<tr>
+<td><strong>Giróscopo</strong></td>
+<td>Un cuerpo que gira deprisa tiende a mantener la orientación de su eje. Se usa para medir giros y cambios de orientación.</td>
+</tr>
+<tr>
+<td rowspan="3">Fuerza y presión</td>
+<td><strong>Galga extensiométrica</strong></td>
+<td>Hilo o lámina metálica en forma de rejilla, pegada a la pieza. Al deformarse la pieza, cambia su resistencia, que se mide con un puente de Wheatstone.</td>
+</tr>
+<tr>
+<td><strong>Sensor piezoeléctrico</strong></td>
+<td>Ciertos cristales, como el cuarzo, generan una tensión cuando se les comprime o se les golpea.</td>
+</tr>
+<tr>
+<td><strong>Manómetro de tubo de Bourdon</strong></td>
+<td>Tubo metálico curvado que se endereza al aumentar la presión. Su movimiento mueve una aguja sobre una escala.</td>
+</tr>
+<tr>
+<td rowspan="2">Movimiento</td>
+<td><strong>Radar</strong></td>
+<td>Emite ondas de radio y mide el tiempo que tarda el eco en volver: da la distancia al objeto y su velocidad.</td>
+</tr>
+<tr>
+<td><strong>Sensor de presencia por infrarrojos (PIR)</strong></td>
+<td>Un elemento piroeléctrico capta la radiación infrarroja que emiten los cuerpos calientes y detecta el cambio cuando alguien se mueve delante.</td>
 </tr>
 </tbody>
 </table>
-<p>El principio de funcionamiento de cada uno, con sus aplicaciones, está en <a href="../html/catalogo-de-sensores.html">4.1. Catálogo de sensores</a>. Es material de <strong>ampliación</strong>: para resolver un problema de control basta con saber <strong>qué magnitud mide cada sensor</strong> y qué lugar ocupa en el lazo, que es lo que recoge la tabla anterior.</p>
+<p>Esto es lo que tienes que saber de cada sensor: <strong>qué magnitud mide y en qué se basa</strong>, en una o dos líneas, como en la tabla. Fíjate en que no es lo mismo la magnitud que se mide que lo que cambia dentro del sensor: una NTC mide temperatura, pero lo que varía en ella es su resistencia.</p>
+<p>Cada sensor está explicado con más detalle, con fotos, esquemas y aplicaciones, en <a href="../html/catalogo-de-sensores.html">4.1. Catálogo de sensores</a>. Ese catálogo es material de <strong>ampliación</strong>: te sirve para entender mejor cada sensor o para elegir uno para un montaje, pero no hace falta estudiarlo de memoria.</p>
 </div>
 </div>
 </article>
