@@ -57,7 +57,7 @@
 <div class="box-content">
 <div id="idevice-mrak340d-ee0ix7dvh" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-ee0ix7dvh&quot;}">
 <style>.exe-content{--chrome:#0e5a63;--chrome-osc:#084049;--chrome-tinte:#e6f1f2;--chrome-linea:#c3dde0;}</style>
-<p>Antes de entrar en cada elemento, prueba a colocarlos tú en cuatro sistemas reales:</p>
+<p>Ya sabes, por «Sistemas automáticos y de control», qué son la consigna, el controlador, el actuador, la planta, el captador o sensor y la perturbación. Antes de ver cada elemento con más detalle, prueba a colocarlos tú en cuatro sistemas reales:</p>
 <iframe src="../content/resources/identifica_sclc.html" title="Identifica los elementos de un sistema de control en lazo cerrado" width="100%" height="1440" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>
 
 <p>Ya hemos visto que existen dos tipos básicos de sistemas de control: en <strong>lazo abierto</strong> y en <strong>lazo cerrado</strong>.&nbsp;</p>
@@ -74,7 +74,7 @@
 <p>El&nbsp;<strong>captador</strong>&nbsp;es básicamente un transductor incorporado en un lazo de control realimentado y su función es recoger o captar un tipo de información en la salida del sistema para realimentarla.</p>
 <h2>Comparador</h2>
 <p>El comparador es el punto en el que se resta: entrega de forma continua la <strong>señal de error</strong>, que es la diferencia entre la señal de referencia y la medida que devuelve el sensor.</p>
-<p>Los comparadores, llamados también detectores de errores, proporcionan una señal que indica la <strong>diferencia</strong> que existe entre dos valores: el valor obtenido a la salida y el valor deseado. Esta señal se conoce como <strong>señal de error.</strong></p>
+<p>Los comparadores, llamados también detectores de errores, proporcionan una señal que indica la <strong>diferencia</strong> que existe entre dos valores: el valor deseado y el valor medido a la salida (el que devuelve el sensor). Esta señal se conoce como <strong>señal de error.</strong></p>
 <h2>Controlador o regulador</h2>
 <p>El controlador debe actuar de manera que la variable controlada siga las variaciones de la variable de referencia o corrija los efectos de las perturbaciones con la máxima rapidez, la máxima exactitud y el mínimo de oscilaciones posible.</p>
 <p>En este elemento se deben ajustar óptimamente una serie de parámetros para obtener una respuesta deseada. Por ello, este elemento se considera el <strong>núcleo del sistema</strong> controlador. A la salida del controlador se obtiene la señal manipulada, precisa para conseguir un control óptimo del sistema.</p>
@@ -105,7 +105,7 @@
 <tr>
 <td rowspan="5">Posición y proximidad</td>
 <td><strong>Final de carrera</strong></td>
-<td>Es un interruptor que acciona el propio objeto al llegar al final de su recorrido: abre o cierra sus contactos (NA o NC). Da una señal todo o nada.</td>
+<td>Es un interruptor que acciona el propio objeto al llegar al final de su recorrido: abre o cierra sus contactos (normalmente abiertos, NA, o normalmente cerrados, NC). Da una señal todo o nada.</td>
 </tr>
 <tr>
 <td><strong>Sensor inductivo</strong></td>
@@ -209,6 +209,7 @@
 </tbody>
 </table>
 <p>Esto es lo que tienes que saber de cada sensor: <strong>qué magnitud mide y en qué se basa</strong>, en una o dos líneas, como en la tabla. Fíjate en que no es lo mismo la magnitud que se mide que lo que cambia dentro del sensor: una NTC mide temperatura, pero lo que varía en ella es su resistencia.</p>
+<p>Cuando la señal que entrega un sensor es proporcional a la magnitud que mide, como en el potenciómetro o en la dinamo tacométrica, el cociente entre las dos es la <strong>ganancia del sensor</strong>: dice cuánta señal da por cada unidad de la magnitud. Por ejemplo, una dinamo tacométrica que da 15 V cuando el eje gira a 1500 rpm tiene una ganancia de 15 V / 1500 rpm = 0,01 V/rpm, es decir, 10 mV por cada rpm. Es el número que lleva el sensor cuando se dibuja como un bloque en un diagrama de bloques.</p>
 <p>Cada sensor está explicado con más detalle, con fotos, esquemas y aplicaciones, en <a href="../html/catalogo-de-sensores.html">4.1. Catálogo de sensores</a>. Ese catálogo es material de <strong>ampliación</strong>: te sirve para entender mejor cada sensor o para elegir uno para un montaje, pero no hace falta estudiarlo de memoria.</p>
 </div>
 </div>

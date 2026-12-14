@@ -58,6 +58,7 @@
 <style>.exe-content{--chrome:#0e5a63;--chrome-osc:#084049;--chrome-tinte:#e6f1f2;--chrome-linea:#c3dde0;}</style>
 <p>Un bloque es una representación gráfica de la relación causa-efecto existente entre la entrada y la salida de un sistema físico. El bloque se representa mediante un rectángulo que contiene el nombre o la descripción del elemento, o la operación matemática que se ejecuta sobre la entrada para obtener la salida.</p>
 <p><img src="../content/resources/blq01.png" alt="Un bloque G(s) con su entrada R(s) y su salida C(s), y al lado la relación C(s) = G(s)·R(s)." width="597" height="79" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>La operación que hace un bloque se llama su <strong>función de transferencia</strong> (FDT): es el cociente entre su salida y su entrada, G = C/R, así que la salida es la entrada multiplicada por ella, C = G·R, como dice la figura. En los problemas de este curso cada función de transferencia es un número con sus unidades, la <strong>ganancia</strong> del bloque. Por ejemplo, un motor que gira a 200 rpm por cada voltio que recibe es un bloque G = 200 rpm/V: con 6 V a la entrada, da 1200 rpm a la salida. La (s) que acompaña a las letras indica que, en general, la función de transferencia se escribe con la transformada de Laplace, que tienes en «Diseño de controladores» pero queda fuera de este curso: para los problemas no la necesitas.</p>
 <p>En este apartado veremos los <strong>elementos básicos</strong> de un diagrama de bloques y aprenderemos a realizar ciertas manipulaciones para simplificar cualquier diagrama de bloques hasta obtener <strong>un único bloque equivalente</strong>.</p>
 </div>
 </div>
@@ -140,6 +141,9 @@
 <p class="formula-bloque">\[[1+G(s)H(s)]V(s)=G(s)U(s)\]</p>
 <p>Por lo tanto, la función de transferencia global será:</p>
 <div class="marco-formula"><p class="formula-bloque">\[G_{REALIM}(s)=\frac{V(s)}{U(s)}=\frac{G(s)}{1+G(s)H(s)}\]</p></div>
+<p>Todo lo anterior es <strong>realimentación negativa</strong>: la señal que vuelve entra al comparador con signo menos y se resta. Si entra con signo más y se suma, la realimentación es <strong>positiva</strong> (pasa, por ejemplo, cuando un sensor se conecta invertido). Repitiendo los mismos pasos con R(s) = U(s) + X(s), el signo del denominador cambia:</p>
+<p class="formula-bloque">\[G_{REALIM}=\frac{G}{1-G\cdot H}\]</p>
+<p>El signo del denominador es siempre el contrario del signo con el que la señal de vuelta entra al comparador. La realimentación positiva no corrige la desviación, la refuerza: si el producto G·H se acerca a 1, el denominador se acerca a cero y la salida se dispara. Por eso, en control, casi siempre se usa la negativa.</p>
 </div>
 <p>Con esta herramienta puedes instanciar la fórmula del lazo cerrado con números y ver qué le pasa al error cuando subes la ganancia.</p>
 <iframe src="../content/resources/error_regimen_permanente.html" title="Error en régimen permanente de un lazo cerrado" width="100%" height="1080" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>
@@ -155,14 +159,14 @@
 <div class="box-content">
 <div id="idevice-mrak340d-8qy5l4fss" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-8qy5l4fss&quot;}">
 <div class="marco marco-nota"><p><strong>Se exige en el curso.</strong> La PAU no la pide por ahora (podría entrar algún año), pero aquí sí: hace falta cuando un diagrama tiene lazos solapados, como en el problema final de la unidad.</p></div>
-<p>Para simplificar diagramas de flujo complicados, a veces interesa <strong>transponer los bloques en</strong><strong> un punto de bifurcación o en un punto de suma</strong>. Veremos ejemplos para realizar esto, incluyendo la comprobación de que las salidas V<sub>1</sub> y V<sub>2</sub> quedan igual después de realizar la transposición.</p>
+<p>Para simplificar diagramas de bloques complicados, a veces interesa <strong>transponer los bloques en</strong><strong> un punto de bifurcación o en un punto de suma</strong>. Veremos ejemplos para realizar esto, incluyendo la comprobación de que las salidas V<sub>1</sub> y V<sub>2</sub> quedan igual después de realizar la transposición.</p>
 <div class="exe-fx exe-paginated">
 <h2>Transposición en bifurcaciones</h2>
 <p>En primer lugar, vemos la transposición de un bloque hacia <strong>"aguas abajo"</strong> de la bifurcación:</p>
 <p><img src="../content/resources/blq09.png" alt="Transposición de un bloque hacia aguas abajo de una bifurcación: el bloque G(s) antes del punto de reparto equivale a poner un G(s) en cada una de las dos ramas." width="851" height="222" style="display: block; margin-left: auto; margin-right: auto;">También podría darse la transposición de un bloque hacia <strong>"aguas arriba"</strong> de la bifurcación:</p>
 <p><img src="../content/resources/blq10.png" alt="Transposición hacia aguas arriba de una bifurcación: para que la segunda rama siga valiendo lo mismo hay que añadirle un bloque 1/G(s)." width="1060" height="265" style="display: block; margin-left: auto; margin-right: auto;">Cualquiera de las dos transformaciones que hemos visto pueden hacerse en cualquier dirección: de izquierda a derecha o de derecha a izquierda. De ahí la flecha de doble sentido.</p>
 <h2>Transposición en puntos de suma</h2>
-<p>Otra forma de simplificar diagramas de flujo mediante transposición puede ser aplicar ésta a los puntos de suma en lugar de a las bifurcaciones. De nuevo se puede hacer siguiendo el sentido hacia<strong> "aguas abajo"</strong> del sumador o hacia <strong>"aguas arriba"&nbsp;</strong>(y de nuevo es válido tanto de izquierda a derecha como de derecha a izquierda).</p>
+<p>Otra forma de simplificar diagramas de bloques mediante transposición puede ser aplicar ésta a los puntos de suma en lugar de a las bifurcaciones. De nuevo se puede hacer siguiendo el sentido hacia<strong> "aguas abajo"</strong> del sumador o hacia <strong>"aguas arriba"&nbsp;</strong>(y de nuevo es válido tanto de izquierda a derecha como de derecha a izquierda).</p>
 <p>A continuación, se ilustran estos casos con la correspondiente justificación:</p>
 <p>Aguas abajo:</p>
 <p><img src="../content/resources/blq11.png" alt="Transposición de un bloque respecto a un punto de suma: al pasar G(s) detrás del sumador, la otra entrada necesita un bloque 1/G(s)." width="924" height="298" style="display: block; margin-left: auto; margin-right: auto;"></p>
@@ -179,7 +183,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mrak340d-kdl4u9wit" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-kdl4u9wit&quot;}">
-<p>A continuación, veremos un ejemplo de aplicación de las técnicas ya comentadas para simplificar un diagrama de flujo complicado y reducirlo a un solo bloque equivalente, cuya función de transferencia será conocida.</p>
+<p>A continuación, veremos un ejemplo de aplicación de las técnicas ya comentadas para simplificar un diagrama de bloques complicado y reducirlo a un solo bloque equivalente, cuya función de transferencia será conocida.</p>
 
 <p>Antes de seguirlo en las figuras, puedes recorrer la simplificación paso a paso aquí, cambiando las ganancias: fíjate en que la función de transferencia vale lo mismo en los ocho pasos.</p>
 <iframe src="../content/resources/reductor_bloques.html" title="Reductor de diagramas de bloques paso a paso" width="100%" height="990" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>
