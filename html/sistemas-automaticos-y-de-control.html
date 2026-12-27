@@ -54,30 +54,29 @@
 <div class="box-content">
 <div id="idevice-mrak340c-6qdoovcom" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340c-6qdoovcom&quot;}">
 <style>.exe-content{--chrome:#0e5a63;--chrome-osc:#084049;--chrome-tinte:#e6f1f2;--chrome-linea:#c3dde0;}</style>
-<p>Los sistemas automáticos se basan en sustituir a los operadores humanos por dispositivos mecánicos o electrónicos en un proceso. En todos los ámbitos se incrementa la automatización de los procesos, con objeto de mejorar la calidad de los productos, aumentar la producción, evitar situaciones de riesgo para el ser humano, etc. Así, el control automático es esencial en operaciones industriales como el control de presión, temperatura o humedad en industrias de procesos; el maquinado y armado de piezas en la industria de fabricación, etc.</p>
-<p>Existen muy diversos sistemas de control que pueden ir desde un simple tostador de pan hasta un sistema de defensa antiaéreo, pasando por una lavadora, el control de velocidad de un motor, el control de temperatura de una vivienda, etc.</p>
-<p>La <strong>Teoría de Regulación Automática</strong> o <strong>Teoría de Control</strong> estudia el comportamiento dinámico de un sistema frente a órdenes de mando o perturbaciones.</p>
+<p><strong>De qué va esta unidad.</strong> Una cisterna deja de llenarse sola y un aire acondicionado se para cuando la clase está a la temperatura que has pedido. Nadie está mirando: el aparato mide, compara y corrige. En esta unidad aprenderás a dibujar esos sistemas, a calcular lo que hacen y a explicar por qué a veces no llegan justo a lo que les pides. Es uno de los bloques de la PAU.</p>
+<p>Un <strong>sistema automático</strong> hace solo un trabajo que antes hacía una persona. Los hay en casa (la tostadora, la lavadora, la calefacción) y en la industria, donde controlan la presión, la temperatura o la humedad de un proceso, la velocidad de un motor o el montaje de las piezas. Se usan para mejorar la calidad, producir más y evitar riesgos a las personas. La parte de la tecnología que los estudia se llama <strong>teoría de control</strong> o <strong>regulación automática</strong>.</p>
 <h1>Definiciones básicas</h1>
-<p>Podemos preguntarnos qué son perturbaciones y qué diferencia tienen con una orden de mando. Para fijar conceptos, vamos a ver estas y otras definiciones básicas de la teoría de control:</p>
-<ul>
-<li><strong>Señal:</strong> información que representa una determinada magnitud física, así como su evolución, generalmente con el tiempo. Las magnitudes físicas se convierten en señales con la ayuda de unos dispositivos denominados <strong>transductores</strong>.</li>
-<li><strong>Planta</strong> o <strong>sistema</strong> controlado: conjunto de componentes o productos que tienen una determinada función o aplicación. Son componentes aptos para realizar una cierta transferencia de flujo (de material, de energía, de información, etc.) y son objeto de la actuación del sistema de control.</li>
-<li><strong>Proceso:</strong> conjunto de operaciones a realizar para conseguir un fin determinado.</li>
-<li><strong>Sistema de control:</strong> conjunto de componentes que actúan juntos para realizar el control. Antiguamente eran mecánicos y físicos, pero en la actualidad se suelen implementar mediante la electrónica y la informática.</li>
-<li><strong>Mando o selector de entrada:</strong> elemento que permite fijar el valor deseado para una variable, una señal o una orden. Por ejemplo, un potenciómetro.</li>
-<li><strong> Entrada o señal de mando:</strong> el valor de la variable, señal u orden producida por el mando o selector.</li>
-<li><strong>Señal de referencia o consigna:</strong> la generada por un transductor a partir de la señal de mando para que sea capaz de gobernar la unidad de control.</li>
-<li><strong>Unidad de control, controlador o regulador:</strong> unidad que genera una acción de gobierno sobre el sistema controlado para producir una salida deseada sin la intervención del operador.</li>
-<li><strong>Salida, señal o variable controlada:</strong> es el valor generado a la salida de la planta. Debe mantenerse en un valor fijado de antemano mediante la acción de la unidad de control.</li>
-<li><strong>Perturbaciones:</strong> toda señal indeseada que intervenga de forma adversa en el funcionamiento de un sistema. Pueden ser:
-<ul>
-<li><strong>Internas:</strong> se producen dentro del propio sistema.</li>
-<li><strong>Externas:</strong> se generan fuera del sistema y constituyen una entrada más.</li>
-</ul>
-</li>
-<li><strong>Medidor o captador:</strong> elemento transductor que facilita, a partir de la variable de salida, un resultado comparable con la señal de entrada. Mide el valor real alcanzado por una variable. Por ejemplo, la boya que detecta el nivel de agua en una cisterna de baño.</li>
-<li><strong>Actuador:</strong> dispositivo que puede intervenir sobre la planta o proceso a controlar, con potencia elevada.</li>
-</ul>
+<p>Estas son las palabras que vas a usar en toda la unidad, con un solo ejemplo: la calefacción de una habitación con termostato. El conjunto de todas las piezas que miden, comparan y corrigen es el <strong>sistema de control</strong>. Después de la primera fila, la tabla sigue el camino de la orden, desde que giras la rueda hasta que la habitación se calienta. Al final están el sensor y las perturbaciones. La segunda columna dice qué es cada cosa y la tercera, quién hace ese papel en la calefacción.</p>
+<table class="tabla-datos">
+<thead><tr><th>Palabra</th><th>Qué es</th><th>En la calefacción</th></tr></thead>
+<tbody>
+<tr><td><strong>Señal</strong></td><td>Una magnitud que lleva información y puede cambiar con el tiempo</td><td>La tensión que envía el termómetro</td></tr>
+<tr><td><strong>Mando</strong> o selector de entrada</td><td>La pieza con la que una persona pide lo que quiere</td><td>La rueda del termostato</td></tr>
+<tr><td><strong>Señal de mando</strong> o entrada</td><td>Lo que pide la persona</td><td>Giras la rueda hasta 21 °C</td></tr>
+<tr><td><strong>Transductor</strong></td><td>Aparato que convierte una magnitud en otra, casi siempre eléctrica</td><td>El potenciómetro unido a la rueda: convierte su posición en una tensión</td></tr>
+<tr><td><strong>Consigna</strong> o señal de referencia</td><td>La orden, ya convertida en señal</td><td>La tensión que corresponde a 21 °C</td></tr>
+<tr><td><strong>Comparador</strong></td><td>Resta la consigna menos la medida del sensor. El resultado es el <strong>error</strong></td><td>La parte de la placa electrónica que calcula cuánto falta para los 21 °C</td></tr>
+<tr><td><strong>Controlador</strong>, regulador o unidad de control</td><td>Recibe el error y decide qué orden dar para corregirlo</td><td>La parte de la placa que decide cuánto abrir la válvula</td></tr>
+<tr><td><strong>Actuador</strong></td><td>Cumple la orden del controlador, con la potencia que haga falta</td><td>La válvula que deja pasar agua caliente al radiador</td></tr>
+<tr><td><strong>Planta</strong> o sistema controlado</td><td>Lo que queremos controlar</td><td>La habitación con su radiador</td></tr>
+<tr><td><strong>Proceso</strong></td><td>Lo que ocurre en la planta</td><td>El aire se calienta</td></tr>
+<tr><td><strong>Salida</strong> o variable controlada</td><td>Lo que queremos mantener en su valor</td><td>La temperatura de la habitación</td></tr>
+<tr><td><strong>Sensor</strong>, medidor o captador</td><td>Mide la salida y la convierte en señal, para poder compararla con la consigna</td><td>El termómetro electrónico</td></tr>
+<tr><td><strong>Perturbación externa</strong></td><td>Algo de fuera que cambia la salida sin que nadie lo pida</td><td>Alguien abre la ventana</td></tr>
+<tr><td><strong>Perturbación interna</strong></td><td>Algo del propio sistema que cambia con el uso</td><td>El radiador tiene aire dentro y calienta menos</td></tr>
+</tbody></table>
+<div class="marco marco-nota"><p><strong>No confundas mando y perturbación.</strong> Las dos cambian la salida, pero la señal de mando la das tú a propósito y la perturbación aparece sin que nadie la pida.</p></div>
 </div>
 </div>
 </article><article id="block-mrak340c-8zxz9t11g" class="box">

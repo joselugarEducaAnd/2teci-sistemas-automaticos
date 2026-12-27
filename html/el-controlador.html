@@ -56,16 +56,9 @@
 <div class="box-content">
 <div id="idevice-mrak340d-hqbomtxrw" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-hqbomtxrw&quot;}">
 <style>.exe-content{--chrome:#0e5a63;--chrome-osc:#084049;--chrome-tinte:#e6f1f2;--chrome-linea:#c3dde0;}</style>
-<p>El <strong>controlador</strong> o <strong>regulador</strong> constituye el elemento fundamental en un sistema de control, pues determina el comportamiento del bucle, ya que <strong>condiciona la acción del elemento actuador en función del error obtenido al realimentar el sistema.</strong></p>
-<p>La forma en que el regulador genera la señal de control se denomina <strong>acción de control.</strong> Algunas de estas acciones se conocen como acciones básicas de control, mientras que otras se pueden presentar como combinaciones de las acciones básicas.</p>
-<p>Las <strong>acciones básicas de control son tres:</strong></p>
-<ul>
-<li><strong>Acción Proporcional (P):</strong> se envía al sistema una señal proporcional al <strong>error</strong>.</li>
-<li><strong>Acción derivativa (D):</strong>&nbsp;se envía al sistema una señal proporcional a la<strong> derivada del error respecto al tiempo</strong>.</li>
-<li><strong>Acción integral (I):</strong>&nbsp;se envía al sistema una señal proporcional a la <strong>integral del error en el tiempo.</strong></li>
-</ul>
-<p>Los controladores pueden llevar a cabo una sola acción básica o una combinación de varias. Nosotros vamos a estudiar en concreto los controladores de cada acción básica más el controlador más genérico, que combinaría las 3 acciones: el controlador proporcional-integral-derivativo (PID).</p>
-<p>En las fórmulas de esta página, <em>e</em>(<em>t</em>) es la señal de error que entra al regulador e <em>y</em>(<em>t</em>), la que sale de él: la señal manipulada, que en el diagrama normalizado se llama <em>m</em>.</p>
+<p><strong>Qué hace el controlador.</strong> El <strong>controlador</strong> o <strong>regulador</strong> recibe el error, <em>e</em> (cuánto falta para llegar a lo que has pedido), y decide cuánta orden manda al actuador. Esa orden es la señal manipulada, <em>m</em>.</p>
+<p>Hay tres formas de decidirlo, que se llaman <strong>acciones de control</strong>: proporcional (P), integral (I) y derivativa (D). Se pueden combinar, y así salen los reguladores PI, PD y PID. Al acabar esta página tienes que saber reconocer cada una y decir qué arregla y qué no. Las fórmulas con derivadas, integrales y transformadas de Laplace están al final, en «Para ampliar».</p>
+<p>El ejemplo es el mismo en toda la página: un <strong>control de crucero</strong>. Le pides al coche 100 km/h y, más adelante, se encuentra una cuesta.</p>
 </div>
 </div>
 </article><article id="block-mrak340d-8066snls8" class="box">
@@ -78,94 +71,70 @@
 <div id="idevice-mrak340d-ibuj2pk7z" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-ibuj2pk7z&quot;}">
 <div class="exe-fx exe-tabs">
 <h2>P</h2>
-<p>En este regulador <strong>la señal manipulada (la que sale del regulador) es proporcional a la señal de error del sistema.</strong> Si la señal de error es grande, la señal manipulada es grande, y si la señal de error del sistema es pequeña, la señal manipulada es pequeña.</p>
-<p>Es el más simple de todos los tipos de control y consiste en amplificar la señal de error antes de aplicarla a la planta o proceso.&nbsp;La salida del controlador, dada una señal de error que puede variar en el tiempo e(t) será:</p>
-<div class="marco-formula"><p class="formula-bloque">\[y(t)=K_{p}e(t)\]</p></div>
-<p>Pasando esa expresión al dominio de Laplace tenemos:</p>
-<p class="formula-bloque">\[Y(s)=K_{p}E(s)\]</p>
-<p>Por tanto, la <strong>función de transferencia</strong> de este tipo de control (Y(s)/E(s)) se reduce a una variable real <strong>K<sub>p</sub></strong>, denominada <strong>ganancia proporcional</strong>, que determinará el nivel de amplificación del elemento de control.</p>
-<p>Si el error es un <strong>escalón</strong> (pasa de golpe de cero a un valor y se queda ahí), la salida del regulador P es otro escalón, K<sub>p</sub> veces mayor: copia la forma del error y solo cambia su escala.</p>
-<p>En la mayoría de los casos, los valores de la ganancia proporcional solo serán óptimos en una determinada porción del rango total de control:</p>
-<ul>
-<li>Si la ganancia proporcional es demasiado elevada el controlador provoca grandes cambios en el elemento actuador frente a ligeras desviaciones de la variable regulada, pudiéndose producir inestabilidad.</li>
-<li>Si la ganancia proporcional es demasiado pequeña, la respuesta del controlador será demasiado débil y produciría una regulación no satisfactoria.</li>
-</ul>
-<p>Una propiedad importante del regulador P es que, como resultado de la rígida relación entre la señal de error del sistema y la señal manipulada, <strong>siempre queda alguna señal de error del sistema.</strong> El controlador P no puede compensar esta señal de error remanente (<strong>permanente</strong>) del sistema (señal de OFFSET). El regulador de acción proporcional responderá bien a las necesidades operativas, sólo si el error que se produce es tolerable.&nbsp;</p>
-<p>La parte proporcional no considera el tiempo, por lo tanto, la mejor manera de solucionar el&nbsp;error permanente&nbsp;y hacer que el sistema contenga alguna componente que tenga en cuenta la variación respecto al tiempo, es <strong>incluyendo y configurando las acciones integral y derivativa.</strong></p>
+<p><strong>La acción proporcional corrige según lo grande que es el error.</strong> Multiplica el error por un número fijo, la <strong>ganancia proporcional</strong> K<sub>p</sub>:</p>
+<div class="marco-formula"><p class="formula-bloque">\[m=K_{p}\cdot e\]</p></div>
+<p>Si vas 10 km/h por debajo de lo que has pedido, corrige el doble que si vas 5 km/h por debajo. Responde al momento.</p>
+<p><strong>Siempre deja algo de error.</strong> Para mantener los 100 km/h hay que seguir pisando el acelerador. Pero si el coche fuera justo a 100, el error sería cero, el regulador P mandaría cero y el coche perdería velocidad. Por eso se queda un poco por debajo, y en la cuesta, un poco más. Es el error en régimen permanente, que también verás escrito como <em>offset</em>.</p>
+<p><strong>Cuánta ganancia poner.</strong> Con más K<sub>p</sub>, el error que queda es menor. Pero si te pasas, un error pequeño provoca una corrección enorme y el sistema puede volverse inestable. Si te quedas corto, el regulador casi no corrige.</p>
+<p><strong>Si el error es un escalón</strong> (pasa de golpe de cero a un valor y se queda ahí), la salida del regulador P es otro escalón, K<sub>p</sub> veces mayor.</p>
 <h2>I</h2>
-<p>En un controlador integral, la señal de salida de este varía en función del <strong>error</strong> y del <strong>tiempo en que se mantiene</strong> el mismo o, dicho de otra manera, <strong>el valor de la acción de control es proporcional a la integral de la señal de error.</strong></p>
-<p>Mientras que en el control proporcional no influía el tiempo, sino que la salida únicamente variaba en función de las modificaciones de la señal de error, en este tipo de control la acción varía según la desviación de la salida y el tiempo durante el que esta desviación se mantiene.</p>
-<p>La salida de este regulador en el dominio temporal es la siguiente:</p>
-<div class="marco-formula"><p class="formula-bloque">\[y(t)=K_{i}\int_{0}^{t}e(t)dt\]</p></div>
-<p>Donde K<sub>i</sub> es un valor real que seleccionaremos según la velocidad de respuesta que queramos (a mayor K<sub>i</sub>, mayor velocidad de respuesta del controlador).</p>
-<p>Ante un escalón de error, la salida del regulador I es una <strong>rampa</strong>: la integral va sumando el error a lo largo del tiempo, así que, mientras el error se mantenga, la salida crece sin parar. Solo deja de crecer cuando el error vale cero, y por eso esta acción acaba con el error en régimen permanente.</p>
-<p>Si pasamos la anterior ecuación al dominio de Laplace, y recordando que la transformada de Laplace de una integral equivale a dividir entre la variable compleja "s" la transformada de Laplace de la función sin integrar, tendremos que:</p>
-<p class="formula-bloque">\[Y(s)=K_{i}\frac{E(s)}{s}\]</p>
-<p>Y, por lo tanto, <strong>la función de transferencia del bloque controlador integral</strong> será:</p>
-<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=\frac{K_{i}}{s}\]</p>
-<p>El problema principal del controlador integral radica en que <strong>la respuesta inicial es muy lenta</strong>, y hasta pasado un tiempo, el controlador no empieza a ser efectivo. Sin embargo, <strong>elimina el error remanente que tenía el controlador proporcional.</strong></p>
-<h2>PI</h2>
-<p>En realidad no existen controladores que actúen únicamente con acción integral, siempre actúan en combinación con reguladores de acción proporcional, complementándose los dos tipos de reguladores.</p>
-<p>Primero entra en acción el regulador proporcional (casi instantáneamente) mientras que el integral actúa durante un intervalo de tiempo.</p>
-<p>La Función de transferencia del bloque de control PI responde a la suma de la función de transferencia de un controlador tipo P más la de uno tipo I:</p>
-<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{p}+\frac{K_{i}}{s}\]</p>
-<p>Ante un escalón de error, su salida es la suma de las dos: un escalón (la parte P) del que arranca una rampa (la parte I).</p>
+<p><strong>La acción integral corrige según el tiempo que lleva el error.</strong> Va sumando el error instante a instante. Mientras quede error, la orden sigue creciendo. Cuando el error llega a cero, la orden deja de crecer y se queda en el valor que hacía falta. Por eso <strong>elimina el error en régimen permanente</strong> que dejaba la P.</p>
+<p>A cambio, es lenta: al principio ha sumado muy poco y casi no actúa. Y si corrige demasiado, el coche se pasa de los 100 km/h y empieza a oscilar. Por eso casi siempre va acompañada de la P.</p>
+<p><strong>Si el error es un escalón</strong>, la salida del regulador I es una <strong>rampa</strong>: crece sin parar mientras el error se mantenga.</p>
 <h2>D</h2>
-<p>Este controlador genera su señal de salida de manera proporcional a la <strong>velocidad</strong> con que va variando el error. Por lo tanto, es <strong>proporcional a la derivada del error respecto del tiempo</strong>.</p>
-<p>La ecuación de la señal de control será:</p>
-<div class="marco-formula"><p class="formula-bloque">\[y(t)=K_{d}\frac{de(t)}{dt}\]</p></div>
-<p>Aplicando la transformada de Laplace a la ecuación anterior, y recordando que en el dominio de Laplace derivar equivale a multiplicar por la variable compleja "s", tenemos:</p>
-<p class="formula-bloque">\[Y(s)=K_{d}sE(s)\]</p>
-<p>Y, por consiguiente, <strong>la función de transferencia del bloque controlador derivativo</strong> será:</p>
-<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{d}s\]</p>
-<p>En este tipo de controladores, debemos tener en cuenta que la derivada de una constante es cero y, por tanto, en estos casos, el control derivativo no ejerce ningún efecto, siendo <strong>únicamente útil en los casos en los que la señal de error varía en el tiempo</strong> de forma continua.&nbsp;Este tipo de controlador se utiliza en sistemas que deben actuar muy rápidamente, puesto que la salida está en continuo cambio.</p>
-<p>La utilidad de este tipo de controlador radica en <strong>aumentar la velocidad de respuesta de un sistema de control,</strong> ya que, como se comentó en los controladores proporcionales, aunque la velocidad de respuesta teórica de un controlador proporcional es instantánea, en la práctica no es así.</p>
-<p>Ante un escalón de error, la salida del regulador D es un <strong>pico</strong> muy estrecho justo en el instante del salto, cuando el error cambia, y después vale cero, porque el error ya no cambia. Como responde a lo deprisa que cambia el error, y no a lo grande que es, la acción derivativa reacciona antes de que la desviación crezca: por eso se dice que tiene <strong>efecto anticipativo</strong>.</p>
-<h2>PD</h2>
-<p>La acción derivativa por sí sola no se utiliza puesto que, para señales lentas, el error producido en la salida en régimen permanente es muy grande y si la señal manipulada deja de actuar durante un tiempo largo la salida tenderá hacia cero y no se realizará entonces ningún control. Así, siempre suele utilizarse en combinación con un controlador proporcional, formando lo que se conoce como un controlador proporcional-derivativo (PD).</p>
-<p>La salida del bloque de este controlador responde a la siguiente ecuación:</p>
-<p class="formula-bloque">\[y(t)=K_{p}e(t)+K_{d}\frac{de(t)}{dt}\]</p>
-<p>Pasando al dominio de Laplace y despejando, la función de transferencia del controlador PD será:</p>
-<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{p}+K_{d}s\]</p>
-<p>Ante un escalón de error, su salida es un pico en el instante del salto (la parte D) que después se queda en un escalón (la parte P).</p>
-<p><span>Al actuar conjuntamente con un controlador proporcional las características de un controlador derivativo, provocan una apreciable mejora de la velocidad de respuesta del sistema, aunque pierde precisión en la salida (durante el tiempo de funcionamiento del control derivativo). Esta pérdida de precisión se puede corregir incorporando a este controlador una acción integral, formando un controlador PID.</span></p>
-<h2>PID</h2>
-<p>Aprovecha las características de los tres reguladores anteriores de forma que, si la señal de error varía lentamente en el tiempo, predominan las acciones proporcional e integral y, si la señal de error varía rápidamente, predomina la acción derivativa.</p>
-<p>Este controlador tiene la ventaja de tener una respuesta más rápida y una inmediata compensación de la señal de error en el caso de cambios o perturbaciones. Tiene como desventaja que el bucle de regulación es más propenso a oscilar y los ajustes son más difíciles de realizar.</p>
-<p>La salida del regulador viene dada por la siguiente ecuación:</p>
-<p class="formula-bloque">\[y(t)=K_{p}e(t)+K_{i}\int_{0}^{t}e(t)dt+K_{d}\frac{de(t)}{dt}\]</p>
-<p>Esta ecuación se suele expresar mediante otras constantes con <strong>T<sub>i</sub></strong> y <strong>T<sub>d</sub></strong>:</p>
-<p class="formula-bloque">\[y(t)=K_{p}e(t)+\frac{K_{p}}{T_{i}}\int_{0}^{t}e(t)dt+K_{p}T_{d}\frac{de(t)}{dt}=K_{p}\left( e(t)+\frac{1}{T_{i}}\int_{0}^{t}e(t)dt+T_{d}\frac{de(t)}{dt} \right)\]</p>
-<p>Donde las constantes T<sub>i</sub> y T<sub>d</sub> se denominan, respectivamente, <strong>tiempo integral</strong> y <strong>tiempo derivativo</strong> (o de adelanto).</p>
-<p>Pasando al dominio de Laplace y despejando, podemos expresar la <strong>función de transferencia de un controlador PID</strong>:</p>
-<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{p}\left( 1+\frac{1}{T_{i}s}+T_{d}s \right)\]</p>
-<p>El control, como siempre, se realizará en <strong>bucle cerrado</strong>:</p>
-<p><img src="../content/resources/blqPID.png" alt="Lazo cerrado con un regulador PID: la señal de error entra en el bloque del regulador y su salida alimenta la planta, que cierra el lazo con la realimentación." width="647" height="170" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>Enciende y apaga cada acción aquí y comprueba por ti mismo cuál anula el error y cuál se anticipa: es justo lo que se pregunta en la prueba.</p>
+<p><strong>La acción derivativa corrige según lo deprisa que cambia el error.</strong> Al empezar la cuesta, el error todavía es pequeño, pero crece deprisa, y la D ya actúa. Por eso se dice que <strong>se anticipa</strong>.</p>
+<p>Si el error no cambia, la D vale cero, aunque el error sea enorme. Por eso nunca se usa sola.</p>
+<p>Bien ajustada, también frena la corrección cuando la velocidad se acerca deprisa a los 100 km/h. Así reduce el <strong>sobrepasamiento</strong> (lo que la salida se pasa de la consigna antes de quedarse en ella) y las oscilaciones. Si es demasiado fuerte, reacciona de más y puede volver inestable el sistema.</p>
+<p><strong>Si el error es un escalón</strong>, la salida del regulador D es un <strong>pico</strong> en el instante del salto, cuando el error cambia. Después vale cero.</p>
+<h2>PI, PD y PID</h2>
+<p><strong>PI.</strong> La P responde al momento y la I elimina poco a poco el error que la P deja. Ante un escalón de error, su salida es un escalón del que arranca una rampa.</p>
+<p><strong>PD.</strong> Responde pronto y oscila menos, pero deja error, porque ni la P ni la D lo eliminan. Ante un escalón de error, su salida es un pico que después se queda en un escalón.</p>
+<p><strong>PID.</strong> Lleva las tres: la P responde, la I elimina el error y la D se anticipa y reduce las oscilaciones. A cambio, hay que ajustar tres ganancias y, si se ajustan mal, el sistema oscila.</p>
+</div>
+<h2>Compruébalo en el simulador</h2>
+<p>La gráfica de arriba es la velocidad del coche. La de abajo es la señal manipulada <em>m</em>, con la parte que pone cada acción. Sigue este orden:</p>
+<ol>
+<li>Pulsa <strong>«Solo P»</strong>. Mira «Error al estabilizarse» y «Error tras la cuesta»: ninguno es cero. Sube K<sub>p</sub> y verás que bajan, pero no llegan a cero. Después, vuelve a poner K<sub>p</sub> en 2.</li>
+<li>Enciende también la <strong>I</strong>. Los dos errores acaban en cero, pero ahora el coche se pasa de los 100 km/h: míralo en «Sobrepasamiento».</li>
+<li>Enciende también la <strong>D</strong> y compara el sobrepasamiento con el del paso anterior.</li>
+</ol>
 <iframe src="../content/resources/acciones_pid.html" title="Acciones P, I y D sobre un control de crucero" width="100%" height="1030" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>
-
-<p>Recapitulando, la función de cada uno de los tipos de acciones será la siguiente:</p>
-<ul>
-<li><strong>Acción P:</strong> sirve para "hacer reaccionar al sistema" para que elimine el error. A mayor error, más enérgicamente se actuará sobre el sistema para que reaccione. Así pues, sirve para <strong>accionar el sistema</strong>.</li>
-<li><strong>Acción I:</strong> sirve para "afinar" la respuesta del sistema para que desaparezca el error en régimen permanente, aunque tarda un tiempo en hacer efecto. Así pues, sirve para <strong>eliminar el error en régimen permanente</strong>.</li>
-<li><strong>Acción D:</strong> sirve para "acelerar" la acción sobre el sistema de manera que la reacción sea más rápida. Bien ajustada, además, amortigua: como se anticipa, modera la corrección cuando la salida se acerca deprisa a la consigna, y así reduce el <strong>sobrepasamiento</strong> (lo que la salida se pasa de la consigna antes de quedarse en ella) y las oscilaciones. Corremos el peligro de sobrerreaccionar y provocar inestabilidades si la acción derivativa es demasiado enérgica. Así pues, sirve para <strong>aumentar la velocidad del control</strong>.</li>
-</ul>
-<p>Y así se reconoce cada regulador cuando el error que le entra es un escalón:</p>
-<ul>
-<li><strong>P:</strong> la salida es otro escalón.</li>
-<li><strong>I:</strong> una rampa, que crece mientras quede error.</li>
-<li><strong>D:</strong> un pico en el instante del salto, y después nada.</li>
-<li><strong>PI:</strong> un escalón del que arranca una rampa.</li>
-<li><strong>PD:</strong> un pico que después se queda en un escalón.</li>
-</ul>
-<p>Solo los que llevan acción integral (I, PI y PID) anulan el error en régimen permanente, y los que llevan acción derivativa (D, PD y PID) tienen efecto anticipativo.</p>
-<p>Como ejemplo de un sistema de control PID, podemos poner la conducción autónoma de un automóvil:</p>
-<ul>
-<li>Cuando el controlador da una orden de cambio de dirección, en una maniobra normal, la acción de control predominante del sistema es la proporcional, que aproximará la dirección al punto deseado de forma más o menos precisa.</li>
-<li>Una vez que la dirección esté cerca del punto deseado, comenzará la acción integral que eliminará el posible error producido por el control proporcional, hasta posicionar el volante en el punto preciso. Si la maniobra es lenta, la acción derivativa no tendrá apenas efecto.</li>
-<li>Si la maniobra requiere mayor velocidad de actuación, la acción de control derivativo adquirirá mayor importancia, aumentando la velocidad de respuesta inicial del sistema y posteriormente actuará la acción proporcional y finalmente la integral.</li>
-<li>En el caso de una maniobra muy brusca, el control derivativo tomará máxima relevancia, quedando casi sin efecto la acción proporcional e integral, lo que provocará muy poca precisión en la maniobra (volantazo de emergencia) y podría provocar incluso una salida de la vía para evitar una colisión. El sistema se volvería inestable y habría que realizar una frenada de emergencia.</li>
-</ul>
+<h2>Cómo se reconoce cada regulador</h2>
+<p>Esta tabla resume la página y te sirve para los problemas en los que hay que decir de qué regulador se trata. La segunda columna es la forma de la salida cuando el error es un escalón; la tercera, si el error acaba en cero; la cuarta, si actúa antes de que el error crezca.</p>
+<p>No busques estas formas en la gráfica de abajo del simulador: allí el error no es un escalón, porque baja a medida que el coche acelera. Las formas de la tabla son las que salen cuando el error salta de golpe y se queda fijo.</p>
+<table class="tabla-datos">
+<thead><tr><th>Regulador</th><th>Salida ante un escalón de error</th><th>¿Anula el error en régimen permanente?</th><th>¿Se anticipa?</th></tr></thead>
+<tbody>
+<tr><td><strong>P</strong></td><td>Otro escalón</td><td>No</td><td>No</td></tr>
+<tr><td><strong>I</strong></td><td>Una rampa, que crece mientras quede error</td><td>Sí</td><td>No</td></tr>
+<tr><td><strong>D</strong></td><td>Un pico en el instante del salto y después nada</td><td>No</td><td>Sí</td></tr>
+<tr><td><strong>PI</strong></td><td>Un escalón del que arranca una rampa</td><td>Sí</td><td>No</td></tr>
+<tr><td><strong>PD</strong></td><td>Un pico que después se queda en un escalón</td><td>No</td><td>Sí</td></tr>
+<tr><td><strong>PID</strong></td><td>Un pico y después un escalón del que arranca una rampa</td><td>Sí</td><td>Sí</td></tr>
+</tbody></table>
+<p>Para acordarte: si lleva I, anula el error; si lleva D, se anticipa.</p>
+<div class="exe-fx exe-accordion">
+<h2>Para ampliar: las fórmulas de cada regulador</h2>
+<p>En estas fórmulas, <em>e</em>(<em>t</em>) es el error que entra al regulador e <em>y</em>(<em>t</em>) es la señal que sale de él, la que en el diagrama normalizado se llama <em>m</em>. La primera fórmula de cada pareja dice cuánto vale la salida en cada instante. La segunda es la función de transferencia, escrita con la transformada de Laplace, en la que integrar es dividir entre <em>s</em> y derivar es multiplicar por <em>s</em>.</p>
+<p><strong>P.</strong> La salida es proporcional al error:</p>
+<p class="formula-bloque">\[y(t)=K_{p}e(t)\]</p>
+<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{p}\]</p>
+<p><strong>I.</strong> La salida es proporcional a la integral del error. Cuanto mayor es K<sub>i</sub>, más deprisa responde:</p>
+<p class="formula-bloque">\[y(t)=K_{i}\int_{0}^{t}e(t)dt\]</p>
+<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=\frac{K_{i}}{s}\]</p>
+<p><strong>D.</strong> La salida es proporcional a la derivada del error:</p>
+<p class="formula-bloque">\[y(t)=K_{d}\frac{de(t)}{dt}\]</p>
+<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{d}s\]</p>
+<p><strong>PI y PD.</strong> Se suman las dos acciones que llevan:</p>
+<p class="formula-bloque">\[\text{PI:}\ \frac{Y(s)}{E(s)}=K_{p}+\frac{K_{i}}{s}\]</p>
+<p class="formula-bloque">\[\text{PD:}\ \frac{Y(s)}{E(s)}=K_{p}+K_{d}s\]</p>
+<p><strong>PID.</strong> Se suman las tres:</p>
+<p class="formula-bloque">\[y(t)=K_{p}e(t)+K_{i}\int_{0}^{t}e(t)dt+K_{d}\frac{de(t)}{dt}\]</p>
+<p>Muchas veces se escribe con otras dos constantes, el <strong>tiempo integral</strong> T<sub>i</sub> y el <strong>tiempo derivativo</strong> T<sub>d</sub>:</p>
+<p class="formula-bloque">\[y(t)=K_{p}\left( e(t)+\frac{1}{T_{i}}\int_{0}^{t}e(t)dt+T_{d}\frac{de(t)}{dt} \right)\]</p>
+<p class="formula-bloque">\[\frac{Y(s)}{E(s)}=K_{p}\left( 1+\frac{1}{T_{i}s}+T_{d}s \right)\]</p>
+<p>Así queda el regulador PID dentro de su lazo cerrado:</p>
+<p><img src="../content/resources/blqPID.png" alt="Lazo cerrado con un regulador PID: la señal de error entra en el bloque del regulador y su salida alimenta la planta, que cierra el lazo con la realimentación." width="647" height="170" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
 </div>
 </div>
