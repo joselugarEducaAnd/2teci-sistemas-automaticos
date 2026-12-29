@@ -130,7 +130,7 @@
       </svg>
 
       <ul class="senales">
-        <li><b>r</b> — consigna: lo que le pides al sistema</li>
+        <li><b>r</b> — consigna: lo que le pides al sistema, antes de que G₃ lo convierta en señal</li>
         <li><b>e</b> — error: lo que le falta o le sobra</li>
         <li><b>m</b> — variable manipulada o de control, la que sale del controlador</li>
         <li><b>c</b> — salida: lo que el sistema consigue de verdad</li>
@@ -345,6 +345,11 @@ if (typeof document !== "undefined") (function(){
 
   pintarTodo();
 })();
+</script>
+<script>
+/* El marco se ajusta al alto del simulador. Si el navegador no lo permite, se queda el alto fijo de la página. */
+(function(){function ajusta(){try{var m=window.frameElement;if(m){m.style.height=Math.ceil(document.body.offsetHeight)+"px";}}catch(e){}}
+if(window.ResizeObserver){new ResizeObserver(ajusta).observe(document.body);}window.addEventListener("load",ajusta);})();
 </script>
 </body>
 </html>

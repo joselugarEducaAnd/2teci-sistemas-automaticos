@@ -77,6 +77,10 @@
 <h2>Controlador o regulador</h2>
 <p>El controlador debe actuar de manera que la variable controlada siga las variaciones de la variable de referencia o corrija los efectos de las perturbaciones con la máxima rapidez, la máxima exactitud y el mínimo de oscilaciones posible.</p>
 <p>Recibe el error y decide cuánta orden manda al actuador. Esa orden es la <strong>señal manipulada</strong>, <em>m</em>. En «El controlador» tienes las formas de decidirlo.</p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/foto_reguladores.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Tres reguladores iguales, con escalas verticales, botones y tres indicadores abajo: PV, SV y MV." src="../content/resources/foto_reguladores.jpg" style="width:100%;max-width:600px"/></a></p>
+<figcaption>Tres reguladores industriales. En cada uno, PV es la medida del sensor (b); SV, la consigna (r); y MV, la señal manipulada (m). Foto: Bitjungle, <a href="https://commons.wikimedia.org/wiki/File:Industrial_PID_controllers_-_front_display.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="../content/resources/foto_reguladores.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <h2>Actuador</h2>
 <p>Los actuadores son los elementos que llevan a cabo la acción para la que ha sido diseñado el sistema. Reciben la orden del controlador y actúan sobre el proceso con el fin de eliminar el error.</p>
 <p>Los actuadores ejecutan la acción calculada por el controlador, que modifica las variables de control. Pueden ser eléctricos (como los relés o los motores de corriente continua y alterna) y neumáticos o hidráulicos (como los cilindros y las válvulas).</p>
@@ -85,13 +89,13 @@
 </div>
 </article><article id="block-mrak340d-qzogf3slg" class="box">
 <header class="box-head no-icon">
-<h1 class="box-title">Sensores, transductores y captadores</h1>
+<h1 class="box-title">Los sensores más usados: qué miden y en qué se basan</h1>
 <button class="box-toggle box-toggle-on" title="Toggle content">
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
 <div id="idevice-mrak340d-37lq4scmp" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-37lq4scmp&quot;}">
-<p>Hemos visto que dentro de un sistema de control encontramos siempre sensores y actuadores. En lo que a los sensores (transductores y captadores) se refiere, habrá tantos como variables a medir. <strong>Existe un sensor para cada tipo de magnitud que se tenga que medir</strong>. La siguiente tabla recoge los más utilizados y, de cada uno, <strong>en qué se basa su funcionamiento</strong>: qué le pasa al sensor cuando cambia la magnitud y qué señal eléctrica entrega.</p>
+<p>Un sistema en lazo cerrado tiene siempre, como mínimo, un actuador y un sensor que mide la salida. En lazo abierto, ese sensor no existe. Habrá tantos sensores como variables haya que medir. <strong>Existe un sensor para cada tipo de magnitud que se tenga que medir</strong>. La siguiente tabla recoge los más utilizados y, de cada uno, <strong>en qué se basa su funcionamiento</strong>: qué le pasa al sensor cuando cambia la magnitud y qué señal eléctrica entrega.</p>
 <table class="tabla-datos">
 <thead>
 <tr>
@@ -199,7 +203,7 @@
 <tr>
 <td rowspan="2">Movimiento</td>
 <td><strong>Radar</strong></td>
-<td>Emite ondas de radio y mide el tiempo que tarda el eco en volver: da la distancia al objeto y su velocidad.</td>
+<td>Emite ondas de radio y mide el tiempo que tarda el eco en volver: da la distancia al objeto. Si el objeto se mueve, el eco vuelve con otra frecuencia, y de ese cambio sale su velocidad (efecto Doppler).</td>
 </tr>
 <tr>
 <td><strong>Sensor de presencia por infrarrojos (PIR)</strong></td>
@@ -207,6 +211,10 @@
 </tr>
 </tbody>
 </table>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/foto_sensor_aparcamiento.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Disco pequeño del color del coche, encajado en la carrocería junto a la rueda." src="../content/resources/foto_sensor_aparcamiento.jpg" style="width:100%;max-width:520px"/></a></p>
+<figcaption>Sensor de ultrasonidos para aparcar: emite un sonido que no oyes y mide lo que tarda en volver el eco. Foto: Basotxerri, <a href="https://commons.wikimedia.org/wiki/File:VW_Golf_VII_-_Parking_sensor_02.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada. <a href="../content/resources/foto_sensor_aparcamiento.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <p>Esto es lo que tienes que saber de cada sensor: <strong>qué magnitud mide y en qué se basa</strong>, en una o dos líneas, como en la tabla. Fíjate en que no es lo mismo la magnitud que se mide que lo que cambia dentro del sensor: una NTC mide temperatura, pero lo que varía en ella es su resistencia.</p>
 <p>Cuando la señal que entrega un sensor es proporcional a la magnitud que mide, como en el potenciómetro o en la dinamo tacométrica, el cociente entre las dos es la <strong>ganancia del sensor</strong>: dice cuánta señal da por cada unidad de la magnitud. Por ejemplo, una dinamo tacométrica que da 15 V cuando el eje gira a 1500 rpm tiene una ganancia de 15 V / 1500 rpm = 0,01 V/rpm, es decir, 10 mV por cada rpm. Es el número que lleva el sensor cuando se dibuja como un bloque en un diagrama de bloques.</p>
 <p>Cada sensor está explicado con más detalle, con fotos, esquemas y aplicaciones, en <a href="../html/catalogo-de-sensores.html">4.1. Catálogo de sensores</a>. Ese catálogo es material de <strong>ampliación</strong>: te sirve para entender mejor cada sensor o para elegir uno para un montaje, pero no hace falta estudiarlo de memoria.</p>

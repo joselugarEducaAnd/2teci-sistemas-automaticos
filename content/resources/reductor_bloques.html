@@ -376,5 +376,10 @@ if (typeof document !== "undefined") (function(){
   pintar();
 })();
 </script>
+<script>
+/* El marco se ajusta al alto del simulador. Si el navegador no lo permite, se queda el alto fijo de la página. */
+(function(){function ajusta(){try{var m=window.frameElement;if(m){m.style.height=Math.ceil(document.body.offsetHeight)+"px";}}catch(e){}}
+if(window.ResizeObserver){new ResizeObserver(ajusta).observe(document.body);}window.addEventListener("load",ajusta);})();
+</script>
 </body>
 </html>

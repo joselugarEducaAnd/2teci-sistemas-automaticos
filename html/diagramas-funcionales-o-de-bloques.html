@@ -116,6 +116,7 @@
 <div class="marco-formula"><p class="formula-bloque">\[\frac{V(s)}{U(s)}=G_{1}(s)+G_{2}(s)\]</p></div>
 <p>Esto se puede comprobar para cualquier cantidad de bloques en paralelo. Es decir, que <strong>la función de transferencia equivalente de varios bloques en paralelo es la suma de las funciones de transferencia de cada bloque.</strong> Para <strong>"n"</strong> bloques lo podemos representar así:</p>
 <p class="formula-bloque">\[G_{PARALELO}(s)=\sum_{i=1}^{n}G_{i}(s)\]</p>
+<p>Si una de las ramas entra en el punto de suma con signo menos, se resta: por ejemplo, <em>G</em><sub>2</sub> − <em>G</em><sub>1</sub>.</p>
 <h2>Realimentación directa</h2>
 <p>El montaje se muestra en la siguiente figura, donde también se indica la FDT equivalente:</p>
 <p><img src="../content/resources/blq07.png" alt="Un lazo de realimentación unitaria alrededor del bloque G(s) y, tras la flecha de equivalencia, el bloque único G(s) dividido entre 1+G(s)." width="936" height="155" style="display: block; margin-left: auto; margin-right: auto;">Para demostrar el valor de la función de transferencia global, partimos de los valores de R(s) y de V(s) obtenidos mirando la figura:</p>
@@ -143,7 +144,14 @@
 <div class="marco-formula"><p class="formula-bloque">\[G_{REALIM}(s)=\frac{V(s)}{U(s)}=\frac{G(s)}{1+G(s)H(s)}\]</p></div>
 <p>Todo lo anterior es <strong>realimentación negativa</strong>: la señal que vuelve entra al comparador con signo menos y se resta. Si entra con signo más y se suma, la realimentación es <strong>positiva</strong> (pasa, por ejemplo, cuando un sensor se conecta invertido). Repitiendo los mismos pasos con R(s) = U(s) + X(s), el signo del denominador cambia:</p>
 <p class="formula-bloque">\[G_{REALIM}=\frac{G}{1-G\cdot H}\]</p>
-<p>El signo del denominador es siempre el contrario del signo con el que la señal de vuelta entra al comparador. La realimentación positiva no corrige la desviación, la refuerza: si el producto G·H se acerca a 1, el denominador se acerca a cero y la salida se dispara. Por eso, en control, casi siempre se usa la negativa.</p>
+<p>Si en el lazo no hay ningún otro signo menos, el signo del denominador es el contrario del signo con el que la señal de vuelta entra al comparador. Si hay otro, como en el segundo caso del recuadro siguiente, vuelve a cambiar. La realimentación positiva no corrige la desviación, la refuerza: si el producto G·H se acerca a 1, el denominador se acerca a cero y la salida se dispara. Por eso, en control, casi siempre se usa la negativa.</p>
+<div class="marco marco-nota"><p><strong>Cuánto mueve la salida una perturbación.</strong> Si la perturbación <em>p</em> se suma justo antes de <em>G</em><sub>2</sub>, se calcula igual, pero poniendo la consigna a cero (<em>r</em> = 0). Entonces <em>e</em> = −<em>H</em>·<em>c</em>, y a <em>G</em><sub>2</sub> le llega <em>G</em><sub>1</sub>·<em>e</em> + <em>p</em>:</p>
+<p class="formula-bloque">\[c=G_2\,(p-G_1H\,c)\]</p>
+<p>Despejando:</p>
+<p class="formula-bloque">\[\frac{c}{p}=\frac{G_2}{1+G_1G_2H}\]</p>
+<p>El denominador es el mismo de siempre. Arriba queda solo lo que hay entre la perturbación y la salida. Si <em>p</em> se suma directamente a la salida, como en el simulador de lazo abierto y lazo cerrado, arriba queda un 1.</p>
+<p><strong>Mira los signos del dibujo antes de usar la fórmula.</strong> Si en el punto donde llega <em>p</em> la señal de <em>G</em><sub>1</sub> entra restando, a <em>G</em><sub>2</sub> le llega <em>p</em> − <em>G</em><sub>1</sub>·<em>e</em>. Entonces cambia el signo del denominador:</p>
+<p class="formula-bloque">\[\frac{c}{p}=\frac{G_2}{1-G_1G_2H}\]</p></div>
 </div>
 <p>Aquí puedes poner números en la fórmula del lazo cerrado y ver qué le pasa al error cuando subes la ganancia.</p>
 <iframe src="../content/resources/error_regimen_permanente.html" title="Error en régimen permanente de un lazo cerrado" width="100%" height="1080" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>

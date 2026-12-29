@@ -65,7 +65,7 @@
 <tr><td><strong>Mando</strong> o selector de entrada</td><td>La pieza con la que una persona pide lo que quiere</td><td>La rueda del termostato</td></tr>
 <tr><td><strong>Señal de mando</strong> o entrada</td><td>Lo que pide la persona</td><td>Giras la rueda hasta 21 °C</td></tr>
 <tr><td><strong>Transductor</strong></td><td>Aparato que convierte una magnitud en otra, casi siempre eléctrica</td><td>El potenciómetro unido a la rueda: convierte su posición en una tensión</td></tr>
-<tr><td><strong>Consigna</strong> o señal de referencia</td><td>La orden, ya convertida en señal</td><td>La tensión que corresponde a 21 °C</td></tr>
+<tr><td><strong>Consigna</strong> o señal de referencia</td><td>La orden, ya convertida en señal. En muchos problemas se llama consigna a lo que pide la persona, antes del transductor</td><td>La tensión que corresponde a 21 °C</td></tr>
 <tr><td><strong>Comparador</strong></td><td>Resta la consigna menos la medida del sensor. El resultado es el <strong>error</strong></td><td>La parte de la placa electrónica que calcula cuánto falta para los 21 °C</td></tr>
 <tr><td><strong>Controlador</strong>, regulador o unidad de control</td><td>Recibe el error y decide qué orden dar para corregirlo</td><td>La parte de la placa que decide cuánto abrir la válvula</td></tr>
 <tr><td><strong>Actuador</strong></td><td>Cumple la orden del controlador, con la potencia que haga falta</td><td>La válvula que deja pasar agua caliente al radiador</td></tr>
@@ -76,6 +76,10 @@
 <tr><td><strong>Perturbación externa</strong></td><td>Algo de fuera que cambia la salida sin que nadie lo pida</td><td>Alguien abre la ventana</td></tr>
 <tr><td><strong>Perturbación interna</strong></td><td>Algo del propio sistema que cambia con el uso</td><td>El radiador tiene aire dentro y calienta menos</td></tr>
 </tbody></table>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/calefaccion.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Habitación con un radiador bajo una ventana entreabierta. En la pared, a la izquierda, hay un termostato de rueda; en la parte de abajo del radiador, una válvula." src="../content/resources/calefaccion.jpg" style="width:100%;max-width:680px"/></a></p>
+<figcaption>El ejemplo de la tabla: la rueda del termostato, la válvula del radiador y la ventana abierta, que es la perturbación. Imagen generada con IA (Gemini), retocada y revisada por mí. <a href="../content/resources/calefaccion.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <div class="marco marco-nota"><p><strong>No confundas mando y perturbación.</strong> Las dos cambian la salida, pero la señal de mando la das tú a propósito y la perturbación aparece sin que nadie la pida.</p></div>
 </div>
 </div>
@@ -88,9 +92,12 @@
 <div class="box-content">
 <div id="idevice-mrak340c-tsfxd74yv" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340c-tsfxd74yv&quot;}">
 <p>Un sistema automático consta básicamente de tres bloques: entrada, proceso y salida.</p>
-<p><img src="../content/resources/est-basica.png" alt="Esquema básico de un sistema de control: una flecha de entrada, un bloque central de proceso o planta y una flecha de salida; los sensores están del lado de la entrada y los actuadores del de la salida." width="450" height="144" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/est-basica.png" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Entrada, proceso o planta y salida, unidos por flechas. En una tostadora: el tiempo que eliges, el pan se calienta y el pan, tostado." src="../content/resources/est-basica.png" style="width:100%;max-width:600px"/></a></p>
+<figcaption> <a href="../content/resources/est-basica.png" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <ul>
-<li><strong>La entrada</strong> es una señal que contiene información, generalmente recogida por una magnitud física, y que pone en funcionamiento el proceso.</li>
+<li>La <strong>entrada</strong> es la señal que pone en marcha el proceso: lo que se le pide al sistema.</li>
 <li>El <strong>proceso</strong> o planta es el conjunto de fases o acciones que lleva a cabo el sistema para conseguir una función.</li>
 <li>La <strong>salida</strong> es la señal de respuesta, generada al final del sistema automático y que generalmente debe mantenerse en un rango gracias al control del propio sistema.</li>
 </ul>
