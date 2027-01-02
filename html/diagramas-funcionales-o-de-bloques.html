@@ -153,7 +153,7 @@
 <p><strong>Mira los signos del dibujo antes de usar la fórmula.</strong> Si en el punto donde llega <em>p</em> la señal de <em>G</em><sub>1</sub> entra restando, a <em>G</em><sub>2</sub> le llega <em>p</em> − <em>G</em><sub>1</sub>·<em>e</em>. Entonces cambia el signo del denominador:</p>
 <p class="formula-bloque">\[\frac{c}{p}=\frac{G_2}{1-G_1G_2H}\]</p></div>
 </div>
-<p>Aquí puedes poner números en la fórmula del lazo cerrado y ver qué le pasa al error cuando subes la ganancia.</p>
+<p>Aquí puedes poner números en la fórmula del lazo cerrado y ver qué le pasa al error cuando subes la ganancia. Deja fijas <em>G</em><sub>2</sub> y <em>H</em>, pon <em>G</em><sub>1</sub> en 5, en 10 y en 20, y apunta en tu cuaderno el error de cada caso. Fíjate en si llega a cero. Después calcula con la fórmula qué <em>G</em><sub>1</sub> hace falta para que el error baje del 2 %. Cuando lo tengas, pulsa «Reto: error &lt; 2 %»: el simulador te enseña la solución.</p>
 <iframe src="../content/resources/error_regimen_permanente.html" title="Error en régimen permanente de un lazo cerrado" width="100%" height="1080" loading="lazy" style="display: block; width: 100%; max-width: 1120px; margin: 1.4em auto; border: 0;"></iframe>
 
 </div>
@@ -177,6 +177,14 @@
 <tr><td><strong>Un punto de suma</strong></td><td>la rama gana G</td><td>la rama gana 1/G</td></tr>
 </tbody></table>
 <p>En las figuras puedes ver de dónde sale cada caso: las bifurcaciones están en la pantalla 1 y los puntos de suma, en la 2 (cambia con los botones numerados). Míralas de izquierda a derecha y comprueba que las salidas valen lo mismo en los dos dibujos.</p>
+<p><strong>Cómo elegir qué punto mover.</strong></p>
+<ol>
+<li>Repasa cada lazo con un color, desde su punto de suma hasta su bifurcación. Así ves qué lazos se cruzan y por qué extremo sobresale cada uno.</li>
+<li>Busca un movimiento que meta un lazo entero dentro del otro, o que deje seguidos dos puntos de suma para que, al cambiarlos de orden, un lazo quede dentro del otro. Si hay varios, elige el que salte menos bloques. Si el enunciado dice qué punto mover, mueve ese.</li>
+<li>Con esta tabla solo se saltan bloques: una bifurcación no puede pasar al otro lado de un punto de suma, ni al revés. En cambio, dos puntos de suma seguidos se pueden cambiar de orden, y dos bifurcaciones seguidas también, sin añadir nada.</li>
+<li>Vuelve a dibujar el diagrama con el bloque que ha ganado la rama y repasa los lazos otra vez. Si siguen cruzados, repite.</li>
+</ol>
+<p>Puede haber más de un camino bueno: todos llevan a la misma función de transferencia. El ejemplo resuelto de más abajo mueve un punto de suma y después cambia el orden de dos comparadores.</p>
 <div class="exe-fx exe-paginated">
 <h2>Transposición en bifurcaciones</h2>
 <p><strong>La bifurcación se mueve hacia la entrada (aguas arriba).</strong> Estaba después de G(s) y pasa a estar antes. Ahora la señal se reparte antes de multiplicarse, así que cada rama necesita su propio bloque G(s):</p>
@@ -233,6 +241,14 @@
 <div class="box-content">
 <div id="idevice-mrak340d-szp1uvb63" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mrak340d-szp1uvb63&quot;}">
 <div class="bloque bloque-pdf"><p>Once diagramas para reducir a un único bloque equivalente: serie, paralelo, realimentación negativa y positiva, un paralelo dentro del lazo, dos lazos anidados, el error en régimen permanente y, en los tres últimos, lazos solapados que se separan con una transposición. Los resultados van todos juntos, en un apartado «Resultados» al final del documento, para que compruebes el tuyo cuando hayas terminado.</p><p><a href="../content/resources/algebra_bloques_resultados.pdf" target="_blank" rel="noopener noreferrer" download="algebra_bloques_resultados.pdf">Colección de álgebra de bloques (PDF)</a></p><p><strong>Cifras.</strong> Da cada resultado final con su unidad y con cuatro cifras significativas como mínimo; se cuentan desde la primera que no es cero (3,142; 0,03472). Si la parte entera tiene dos o más cifras, pon dos decimales como máximo (45,68; 1472,73). Si el resultado es exacto, no añadas ceros (0,5; 300); si no lo es, escribe también el cero final (38,20). Redondea solo al final: en los pasos intermedios, sigue con el número completo de la calculadora. En los pasos de los ejemplos resueltos no se escriben todas las cifras, para que se lean bien, pero el cálculo se ha hecho con todas.</p></div>
+<div class="marco marco-nota"><p><strong>Cómo se escribe un problema.</strong> En el examen se puntúa también la rigurosidad técnica (es el criterio 1.2). Acostúmbrate a hacerlo así en las dos colecciones:</p>
+<ul>
+<li><strong>El camino completo:</strong> datos, planteamiento, cálculo y resultado, en ese orden. Rotula cada problema y cada apartado: a), b), c).</li>
+<li><strong>Primero las letras:</strong> escribe la fórmula y, después, sustituye los números. Si te piden la función de transferencia en función de <em>G</em><sub>1</sub>, déjala con letras.</li>
+<li><strong>Las unidades:</strong> cada resultado lleva la suya. La de una función de transferencia es la de la salida entre la de la entrada, por ejemplo rpm/V. Si las dos son iguales, o el enunciado da las ganancias sin unidades, no lleva.</li>
+<li><strong>El dibujo:</strong> al reducir un diagrama, haz un dibujo nuevo por cada paso, con el nombre de las señales y el signo en cada comparador, y di qué has hecho: «serie», «paralelo», «cierro el lazo» o «muevo una bifurcación». Puedes juntar en un dibujo dos cambios que no se toquen, si el enunciado no pide un número mínimo de dibujos.</li>
+<li><strong>La letra:</strong> orden, frases completas cuando expliques y buena ortografía.</li>
+</ul></div>
 </div>
 </div>
 </article><article id="block-mrak340d-la6z2fbt9-col2" class="box">

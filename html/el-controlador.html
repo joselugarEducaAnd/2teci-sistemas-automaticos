@@ -117,6 +117,7 @@
 <tr><td><strong>PID</strong></td><td>Un pico y después un escalón del que arranca una rampa</td><td>Sí</td><td>Sí</td></tr>
 </tbody></table>
 <p>Para acordarte: si lleva I, anula el error; si lleva D, se anticipa.</p>
+<p><strong>Cómo justificarlo.</strong> Nombrar el regulador no basta. Di qué forma tiene la salida y qué operación hace con el error cada parte: la P lo multiplica por un número, la I lo va acumulando y la D mide lo deprisa que cambia. Por ejemplo: «Es un PID. En el instante del salto hay un pico, porque el error cambia de golpe (D). Después queda un escalón, proporcional al error (P), y desde él sube una rampa, porque el error se sigue acumulando (I)».</p>
 <div class="exe-fx exe-accordion">
 <h2>Para ampliar: las fórmulas de cada regulador</h2>
 <p>En estas fórmulas, <em>e</em>(<em>t</em>) es el error que entra al regulador e <em>y</em>(<em>t</em>) es la señal que sale de él, la que en el diagrama normalizado se llama <em>m</em>. La primera fórmula de cada pareja dice cuánto vale la salida en cada instante. La segunda es la función de transferencia, escrita con la transformada de Laplace, en la que integrar es dividir entre <em>s</em> y derivar es multiplicar por <em>s</em>.</p>
